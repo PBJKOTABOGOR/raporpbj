@@ -733,6 +733,15 @@
         .replace(/'/g, '&#039;');
     }
 
+    function linkifyText(text) {
+      const escaped = esc(text);
+      return escaped.replace(/(https?:\/\/[^\s<]+)/g, function(url) {
+        const cleanUrl = url.replace(/[.,;:!?)]$/, '');
+        const trailing = url.slice(cleanUrl.length);
+        return '<a href="' + cleanUrl + '" target="_blank" rel="noopener noreferrer">' + cleanUrl + '</a>' + trailing;
+      });
+    }
+
     function setText(id, value) {
       const el = document.getElementById(id);
       if (el) el.innerText = (value === undefined || value === null || value === '') ? '-' : value;
@@ -937,13 +946,13 @@
         .filter(Boolean);
 
       if (lines.length <= 1) {
-        return `<div class="note-box">${esc(val)}</div>`;
+        return `<div class="note-box">${linkifyText(val)}</div>`;
       }
 
       return `
         <div class="note-box">
           <ul class="bullets">
-            ${lines.map(line => `<li>${esc(line.replace(/^[-•]\s*/, ''))}</li>`).join('')}
+            ${lines.map(line => `<li>${linkifyText(line.replace(/^[-•]\s*/, ''))}</li>`).join('')}
           </ul>
         </div>
       `;
