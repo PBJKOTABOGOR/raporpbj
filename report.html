@@ -279,12 +279,13 @@
       line-height: 1.7;
     }
 
-    .bullets {
-      margin: 0;
-      padding-left: 20px;
-      line-height: 1.8;
+    /* Kesimpulan dan Saran: paragraf rapi tanpa penanda bullet otomatis. */
+    .kesimpulan-paragraph {
+      margin: 0 0 12px;
       font-size: 15px;
+      line-height: 1.8;
     }
+    .kesimpulan-paragraph:last-child { margin-bottom: 0; }
 
     .muted {
       color: #64748b;
@@ -949,13 +950,11 @@
         return `<div class="note-box">${linkifyText(val)}</div>`;
       }
 
-      return `
-        <div class="note-box">
-          <ul class="bullets">
-            ${lines.map(line => `<li>${linkifyText(line.replace(/^[-•]\s*/, ''))}</li>`).join('')}
-          </ul>
-        </div>
-      `;
+      // Tampilkan tiap baris sebagai paragraf, bukan <li> agar tidak ada titik hitam.
+      // Nomor asli (1., 2., dst.) dan link dari sheet tetap dipertahankan.
+      return '<div class="note-box">' +
+        lines.map(line => `<p class="kesimpulan-paragraph">${linkifyText(line)}</p>`).join('') +
+        '</div>';
     }
 
     function normalizeRecordKeys(row) {
